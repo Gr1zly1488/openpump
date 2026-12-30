@@ -6,6 +6,7 @@ import { BRAND } from "../lib/brand";
 import { useCoins, useConfig, useStats } from "../lib/api";
 import { sol, short } from "../lib/format";
 import Avatar from "./Avatar";
+import { RocketLaunch } from "./RocketLaunch";
 
 export default function TopBar() {
   const { data: cfg } = useConfig();
@@ -33,7 +34,7 @@ export default function TopBar() {
     <header className="sticky top-0 z-40 backdrop-blur-xl bg-bg/70 border-b border-line">
       <div className="max-w-[1480px] mx-auto px-3 sm:px-5 h-14 flex items-center gap-3">
         <Link to="/" className="flex items-center gap-2 shrink-0">
-          <svg viewBox="0 0 100 100" className="w-8 h-8" aria-hidden="true"><path d="M43 24 L17 50 L43 76" fill="none" stroke="#02d086" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" /><path d="M57 24 L83 50 L57 76" fill="none" stroke="#024130" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" /><path d="M50 36 Q52.5 47.5 64 50 Q52.5 52.5 50 64 Q47.5 52.5 36 50 Q47.5 47.5 50 36 Z" fill="#02d086" /></svg>
+          <img src="/logo.png" alt="PUSH IT" className="h-8 w-auto object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
           <span className="font-head font-extrabold tracking-tight text-[17px] hidden sm:block">{BRAND.name}</span>
         </Link>
 
@@ -75,7 +76,7 @@ export default function TopBar() {
           {cfg && <span className="pill !h-7 capitalize">{cfg.cluster}</span>}
         </div>
 
-        <Link to="/create" className="btn btn-acc !h-9 !rounded-full hidden sm:inline-flex">+ Launch</Link>
+        <RocketLaunch onClick={() => nav("/create")} label="Launch" />
         {publicKey && (
           <Link to="/profile" className="pill !h-9 hidden md:inline-flex" title="Your profile">{short(publicKey.toBase58())}</Link>
         )}

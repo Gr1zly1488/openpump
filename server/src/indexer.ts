@@ -122,13 +122,24 @@ export class Indexer {
     const spacing = Number(process.env.TX_SPACING_MS || (this.publicRpc ? 700 : 0));
     for (let i = 0; i < sigs.length; i += BATCH) {
       const chunk = sigs.slice(i, i + BATCH);
-      const txs = BATCH === 1
-        ? [await this.fetchTx(chunk[0])]
-        : await this.conn.getParsedTransactions(chunk, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
+      let txs: any[];
+      try {
+        txs = BATCH === 1
+          ? [await this.fetchTx(chunk[0])]
+          : await this.conn.getParsedTransactions(chunk, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
+      } catch (e) {
+        console.warn("[indexer] fetch failed, skipping chunk:", (e as Error).message);
+        if (spacing) await new Promise((r) => setTimeout(r, spacing));
+        continue;
+      }
       txs.forEach((tx, j) => {
         if (!tx || tx.meta?.err) return;
-        const events = decodeEventsFromParsedTx(tx, chunk[j]);
-        events.forEach((ev, k) => this.apply(ev, k));
+        try {
+          const events = decodeEventsFromParsedTx(tx, chunk[j]);
+          events.forEach((ev, k) => this.apply(ev, k));
+        } catch (e) {
+          console.warn("[indexer] decode failed, skipping tx:", chunk[j], (e as Error).message);
+        }
       });
       if (spacing) await new Promise((r) => setTimeout(r, spacing));
     }

@@ -1,7 +1,5 @@
 {
-  "installCommand": "pnpm install",
+  "installCommand": "corepack enable && corepack prepare pnpm@10.12.1 --activate && pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm --filter @openpump/web build",
-  "outputDirectory": "web/dist",
-  "framework": null,
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "outputDirectory": "web/dist"
 }
