@@ -1,5 +1,10 @@
 {
-  "installCommand": "corepack enable && corepack prepare pnpm@10.12.1 --activate && pnpm install --no-frozen-lockfile",
+  "installCommand": "corepack pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm --filter @openpump/web build",
-  "outputDirectory": "web/dist"
+  "outputDirectory": "web/dist",
+  "build": {
+    "env": {
+      "ENABLE_EXPERIMENTAL_COREPACK": "1"
+    }
+  }
 }
